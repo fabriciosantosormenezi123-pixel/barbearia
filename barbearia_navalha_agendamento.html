@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Barbearia Navalha – Agendamento</title>
+<meta name="description" content="Agende seu horário na Barbearia Navalha: escolha o serviço, o barbeiro, o dia e o horário.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lora:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F3E9D2;--card:#FBF5E6;--ink:#2A1A12;--muted:#5A4636;--accent:#8E1B1B;--on-accent:#FBF5E6;--red:#8E1B1B;--line:#7A6450;--rule:#CDBF9F;--brass:#B8892B;--link:#1F2D4A;--ok:#1F5E3A;--on-ok:#fff;--sel:#F0DFC0;color-scheme:light dark;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#1C130E;--card:#2A1D15;--ink:#F3E9D2;--muted:#CDBDA0;--accent:#E9C46A;--on-accent:#1C130E;--red:#FF9A8C;--line:#A58C6E;--rule:#4A3626;--brass:#C9A24B;--link:#E9C46A;--ok:#7BD3A0;--on-ok:#10261A;--sel:#3A2A1E}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(rgba(120,80,40,.07) 1px,transparent 1px);background-size:7px 7px;color:var(--ink);font:400 17px/1.55 Lora,Georgia,serif}
+.pole{height:14px;border-block:2px solid var(--brass);background:repeating-linear-gradient(135deg,#8E1B1B 0 14px,#F3E9D2 14px 28px,#1F2D4A 28px 42px,#F3E9D2 42px 56px)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,.tab,.go,.price,.day strong{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400}
+h1{font-size:36px;line-height:1.1;margin:4px 0 0}
+h2{font-size:23px;line-height:1.2;margin:30px 0 10px}
+h3{font-size:18px;margin:22px 0 4px}
+.sign{text-align:center;border:4px double var(--brass);background:var(--card);padding:18px 12px;margin:10px 0 20px}
+.est{margin:0;font-style:italic;color:var(--muted)}
+.est::before,.est::after{content:"✂";content:"✂" / "";margin:0 .6em;color:var(--brass)}
+.sub{color:var(--muted);margin:0 0 16px}
+a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tabs{display:flex;gap:6px;border-bottom:3px double var(--line);margin-bottom:4px}
+.tab{flex:1;min-height:46px;padding:10px 6px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;font-size:16px;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:3px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:17px;min-height:52px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--rule)}
+.opt small{display:block;color:var(--muted);font-size:15px}
+.opt b{font-weight:700}
+.opt[aria-pressed="true"]{background:var(--sel);border-color:var(--accent);box-shadow:inset 6px 0 0 var(--accent)}
+.lead{flex:1;border-bottom:2px dotted var(--line);align-self:center;min-width:12px}
+.price{font-size:19px;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.day{flex:0 0 auto;min-width:66px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:3px;padding:8px 6px;cursor:pointer}
+.day span{display:block;font-size:14px;color:var(--muted)}
+.day strong{font-size:24px;line-height:1.2}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-pressed="true"] span{color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.slot{min-height:46px;border:2px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slot:disabled{background:transparent;color:var(--muted);text-decoration:line-through;border-style:dashed;cursor:not-allowed}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font:inherit}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0 0}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--accent);margin-top:2px}
+.err{color:var(--red);font-weight:700;margin:10px 0 0}
+.go{display:block;width:100%;min-height:52px;margin-top:22px;padding:12px;border:2px solid var(--accent);border-radius:3px;background:var(--accent);color:var(--on-accent);font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.go:disabled{opacity:.6;cursor:not-allowed}
+.ghost{min-height:44px;background:none;border:2px solid var(--line);color:var(--ink);border-radius:3px;padding:8px 14px;font-weight:700;font-size:16px;cursor:pointer}
+.danger{border-color:var(--red);color:var(--red)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:3px;padding:14px;margin-bottom:10px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--rule)}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .acts{display:flex;gap:8px;margin-top:10px}
+.okmark{display:inline-block;background:var(--ok);color:var(--on-ok);border-radius:3px;padding:2px 12px;font-weight:700;margin-bottom:8px}
+.empty{color:var(--muted);padding:24px 0}
+.cap{color:var(--muted);font-size:15px}
+.note{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:3px;padding:10px 12px;margin:12px 0}
+.legal p,.legal li{margin:6px 0}
+.legal ul{padding-left:22px}
+mark{background:#F0D48A;color:#1C130E;padding:0 3px}
+.foot{margin-top:38px;padding-top:14px;border-top:3px double var(--line);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<main class="wrap" id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var SUPABASE_URL="https://uikinnscssonlpckwpgx.supabase.co",SUPABASE_KEY="sb_publishable_ekRTagpC_-U2KJntO3XaSA_XlDcYI2k";
+var ok=SUPABASE_URL.indexOf("http")===0&&!!window.supabase;
+var sb=ok?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+var SERVICES=[{id:"corte",nome:"Corte",min:45,preco:50},{id:"barba",nome:"Barba",min:30,preco:40},{id:"combo",nome:"Corte + barba",min:75,preco:80},{id:"sobr",nome:"Sobrancelha",min:15,preco:20}];
+var BARBERS=[{id:"rafa",nome:"Rafa",nota:"Degradê e navalhado"},{id:"deco",nome:"Deco",nota:"Clássicos e barba"},{id:"lu",nome:"Lu",nota:"Cortes modernos"}];
+var SLOTS=20;
+var st={tab:"book",mode:"login",service:null,barber:null,day:null,idx:null,name:"",phone:"",an:"",ac:false,email:"",pass:"",error:"",msg:"",done:null,cancel:null,busy:false};
+var user=null,staff=false,taken={},rows=[];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}
+function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function hhmm(i){var m=9*60+i*30;return pad(Math.floor(m/60))+":"+pad(m%60)}
+function money(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function svc(id){return SERVICES.filter(function(s){return s.id===id})[0]||SERVICES[0]}
+function bar(id){return BARBERS.filter(function(b){return b.id===id})[0]||BARBERS[0]}
+function need(s){return Math.ceil(s.min/30)}
+function dayLabel(k){return parse(k).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}
+function today(){return key(new Date())}
+function sid(b,d,i){return b+"_"+d+"_"+i}
+function days(){var o=[],d=new Date();d.setHours(0,0,0,0);while(o.length<14){if(d.getDay()!==0)o.push(new Date(d));d.setDate(d.getDate()+1)}return o}
+function free(b,d,i,n){if(i+n>SLOTS)return false;var now=new Date();if(d===key(now)&&(9*60+i*30)<=now.getHours()*60+now.getMinutes()+15)return false;for(var j=0;j<n;j++)if(taken[sid(b,d,i+j)])return false;return true}
+var EMPRESA={nome:"Barbearia Navalha",doc:"[CNPJ OU CPF]",end:"[ENDEREÇO COMPLETO]",email:"[E-MAIL DE CONTATO]",regiao:"[REGIÃO DO SERVIDOR, ex.: São Paulo]",falta:"[DEFINA AQUI A REGRA PARA ATRASO E FALTA]"};
+function ph(v){return v.charAt(0)==="["?"<mark>"+esc(v)+"</mark>":esc(v)}
+function legalView(r){
+var E=EMPRESA,n=ph(E.nome),m=ph(E.email);function S(t,b){return"<h3>"+t+"</h3>"+b}var back='<p><button class="ghost" data-back="1">← Voltar</button></p>';
+if(r==="#termos")return back+'<div class="legal"><h2>Termos de uso</h2><p class="cap">Última atualização: dezembro de 2026.</p>'+S("1. Aceite","<p>Ao criar uma conta ou usar este site de agendamento da "+n+", você concorda com estes termos e com a <a href=\"#privacidade\">Política de privacidade</a>. Se não concordar, não use o site.</p>")+S("2. O serviço","<p>O site permite escolher serviço, barbeiro, dia e horário. O horário só está garantido quando a tela mostrar “Agendado”. O pagamento é feito na barbearia. Os valores exibidos são os praticados no momento do agendamento.</p>")+S("3. Sua conta","<p>Você deve ter 18 anos ou mais, ou usar o site com autorização de um responsável. Informe dados verdadeiros, mantenha sua senha em sigilo e avise-nos se alguém usar sua conta sem permissão. Você responde pelos agendamentos feitos com ela.</p>")+S("4. Cancelamentos e faltas","<p>Você pode cancelar em “Meus horários”. Pedimos que cancele o quanto antes, para liberar o horário a outra pessoa. "+ph(E.falta)+" Se precisarmos cancelar ou remarcar por imprevisto, avisaremos pelo telefone informado.</p>")+S("5. Uso adequado","<p>Não é permitido tentar acessar dados de outras pessoas, burlar a segurança do site, agendar em nome de terceiros sem autorização, reservar horários sem intenção de comparecer ou sobrecarregar o site. Contas que descumprirem isso podem ser suspensas.</p>")+S("6. Disponibilidade e responsabilidade","<p>Buscamos manter o site disponível, mas ele pode ficar fora do ar por manutenção ou por falhas de terceiros. Isso não afasta os seus direitos previstos no Código de Defesa do Consumidor.</p>")+S("7. Propriedade","<p>Marca, textos e layout do site pertencem à "+n+" e não podem ser copiados sem autorização.</p>")+S("8. Mudanças e contato","<p>Podemos atualizar estes termos, e a data acima mostra a versão em vigor. Aplica-se a lei brasileira, e o foro é o do domicílio do consumidor. Dúvidas: "+m+".</p>")+'</div>';
+return back+'<div class="legal"><h2>Política de privacidade</h2><p class="cap">Última atualização: dezembro de 2026.</p>'+S("1. Quem é o responsável","<p>"+n+", "+ph(E.doc)+", "+ph(E.end)+". Contato para assuntos de privacidade: "+m+".</p>")+S("2. Dados que coletamos","<ul><li><b>Conta:</b> nome, e-mail e senha. A senha é guardada de forma criptografada pelo serviço de login, e nós não temos acesso a ela.</li><li><b>Agendamento:</b> serviço, barbeiro, dia, horário, e o nome e telefone que você informar.</li><li><b>Acesso:</b> endereço IP e dados do navegador, registrados pelos provedores de hospedagem e banco de dados por segurança.</li><li><b>Sessão:</b> guardamos no seu navegador a informação que mantém você conectado. Não usamos cookies de publicidade nem ferramentas de rastreamento.</li></ul>")+S("3. Para que usamos e base legal","<p>Usamos seus dados para criar sua conta, reservar e gerenciar horários e avisar você sobre o atendimento (execução do serviço pedido, art. 7º, V, da LGPD). Também para a segurança do site e prevenção de fraudes (legítimo interesse, art. 7º, IX) e para cumprir obrigações legais.</p>")+S("4. Com quem compartilhamos","<p>Os barbeiros e a equipe da barbearia veem seus agendamentos, nome e telefone para atender você. Usamos provedores de banco de dados, login e hospedagem para o site funcionar. Não vendemos seus dados. Podemos informar autoridades quando a lei exigir.</p>")+S("5. Onde ficam os dados","<p>Os dados ficam em servidores na região "+ph(E.regiao)+". Se estiverem fora do Brasil, a transferência segue o art. 33 da LGPD.</p>")+S("6. Por quanto tempo","<p>Mantemos seus dados enquanto sua conta existir. Ao excluí-la, apagamos seus agendamentos, salvo o que a lei obrigue a guardar.</p>")+S("7. Seus direitos","<p>Pela LGPD (art. 18), você pode pedir confirmação de que tratamos seus dados, acesso, correção, anonimização ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer esses direitos ou excluir sua conta, escreva para "+m+". Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>")+S("8. Segurança","<p>O acesso exige login, e cada cliente só vê os próprios agendamentos. A lista de horários ocupados não mostra nome nem telefone. Nenhum sistema é totalmente seguro, e comunicaremos incidentes relevantes como a lei determina.</p>")+S("9. Menores de 18 anos","<p>O site é para maiores de 18 anos. Menores só devem usá-lo com o consentimento de um responsável.</p>")+S("10. Mudanças","<p>Podemos atualizar esta política. A data acima mostra a versão em vigor.</p>")+'</div>';
+}
+function view(){var ae=document.activeElement,fid=ae&&ae.id,ss=ae&&ae.selectionStart;var h='<header class="sign"><p class="est">Barbearia clássica</p><h1>Barbearia Navalha</h1></header>';var rt=location.hash;if(rt==="#termos"||rt==="#privacidade")h+=legalView(rt);else if(!ok)h+='<p class="note">Site ainda sem configuração. Preencha a URL e a chave do Supabase no início do arquivo index.html (veja o LEIA-ME).</p>';else if(!user)h+=authView();else{var mine=rows.filter(function(r){return r.user_id===user.id});h+='<p class="sub">Conectado como '+esc(user.email)+' <button class="ghost" data-logout="1">Sair</button></p><div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="book" aria-selected="'+(st.tab==="book")+'">Agendar</button><button class="tab" role="tab" data-tab="mine" aria-selected="'+(st.tab==="mine")+'">Meus horários ('+mine.length+')</button>';if(staff)h+='<button class="tab" role="tab" data-tab="all" aria-selected="'+(st.tab==="all")+'">Agenda</button>';h+='</div>';h+=st.tab==="book"?(st.done?doneView():bookView()):st.tab==="mine"?listView(mine,false):listView(rows,true)}h+='<footer class="foot"><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a></footer>';document.getElementById("app").innerHTML=h;if(fid){var el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(ss,ss)}catch(e){}}}}
+function authView(){var s=st.mode==="signup";var h='<p class="sub">Entre ou crie sua conta para agendar.</p><div class="tabs" role="tablist"><button class="tab" role="tab" data-mode="login" aria-selected="'+!s+'">Entrar</button><button class="tab" role="tab" data-mode="signup" aria-selected="'+s+'">Criar conta</button></div>';if(s)h+='<label for="an">Nome</label><input id="an" autocomplete="name" value="'+esc(st.an)+'">';h+='<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" value="'+esc(st.email)+'"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="'+(s?"new-password":"current-password")+'" value="'+esc(st.pass)+'">';if(s)h+='<label class="chk"><input type="checkbox" id="ac"'+(st.ac?' checked':'')+'><span>Li e aceito os <a href="#termos">Termos de uso</a> e a <a href="#privacidade">Política de privacidade</a>.</span></label>';if(st.error)h+='<p class="err" role="alert">'+esc(st.error)+'</p>';if(st.msg)h+='<p class="note">'+esc(st.msg)+'</p>';return h+'<button class="go" data-submit="1"'+(st.busy?' disabled':'')+'>'+(s?'Criar conta':'Entrar')+'</button>'}
+function bookView(){var h='<h2>Serviço</h2>';SERVICES.forEach(function(s){h+='<button class="opt" data-svc="'+s.id+'" aria-pressed="'+(st.service===s.id)+'"><span><b>'+s.nome+'</b><small>'+s.min+' min</small></span><span class="lead" aria-hidden="true"></span><span class="price">'+money(s.preco)+'</span></button>'});h+='<h2>Barbeiro</h2>';BARBERS.forEach(function(b){h+='<button class="opt" data-bar="'+b.id+'" aria-pressed="'+(st.barber===b.id)+'"><span><b>'+b.nome+'</b><small>'+b.nota+'</small></span></button>'});h+='<h2>Dia</h2><div class="days">';days().forEach(function(d){var k=key(d);h+='<button class="day" data-day="'+k+'" aria-pressed="'+(st.day===k)+'"><span>'+d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+'</span><strong>'+d.getDate()+'</strong><span>'+d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</span></button>'});h+='</div><h2>Horário</h2>';if(!(st.service&&st.barber&&st.day))h+='<p class="empty">Escolha serviço, barbeiro e dia para ver os horários livres.</p>';else{var n=need(svc(st.service)),any=false;h+='<div class="slots">';for(var i=0;i<SLOTS;i++){var f=free(st.barber,st.day,i,n);if(f)any=true;h+='<button class="slot" data-idx="'+i+'" '+(f?'':'disabled ')+'aria-pressed="'+(st.idx===i)+'">'+hhmm(i)+'</button>'}h+='</div>';if(!any)h+='<p class="err">Sem horários livres neste dia. Tente outro dia ou outro barbeiro.</p>'}h+='<h2>Seus dados</h2><label for="nm">Nome</label><input id="nm" autocomplete="name" value="'+esc(st.name)+'"><label for="ph">Telefone com DDD</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(st.phone)+'">';if(st.error)h+='<p class="err" role="alert">'+esc(st.error)+'</p>';return h+'<button class="go" data-confirm="1"'+(st.busy?' disabled':'')+'>'+(st.busy?'Salvando…':'Confirmar agendamento')+'</button>'}
+function doneView(){var b=st.done,s=svc(b.service);return '<h2>Tudo certo</h2><div class="card"><span class="okmark">Agendado</span><div><b>'+s.nome+'</b> com '+bar(b.barber).nome+'</div><div>'+dayLabel(b.day)+', às '+hhmm(b.start_idx)+'</div><div class="cap">'+money(s.preco)+' · pagamento na barbearia · '+esc(b.name)+'</div></div><p class="cap">Chegue 5 minutos antes. Para desmarcar, use a aba “Meus horários”.</p><button class="go" data-new="1">Agendar outro horário</button>'}
+function listView(list,admin){if(!list.length)return admin?'<p class="empty">Nenhum agendamento futuro.</p>':'<p class="empty">Você ainda não tem horários marcados.</p><button class="go" data-new="1">Agendar agora</button>';var h='<h2>'+(admin?'Próximos atendimentos':'Próximos horários')+'</h2>';if(st.error)h+='<p class="err" role="alert">'+esc(st.error)+'</p>';list.forEach(function(b){var s=svc(b.service);h+='<div class="card"><div class="row"><div><b>'+s.nome+'</b> com '+bar(b.barber).nome+'<div>'+dayLabel(b.day)+', às '+hhmm(b.start_idx)+'</div><div class="cap">'+esc(b.name)+' · '+esc(b.phone)+'</div></div><span class="price">'+money(s.preco)+'</span></div><div class="acts">';if(st.cancel===b.id)h+='<button class="ghost danger" data-cancel-yes="'+esc(b.id)+'">Sim, cancelar</button><button class="ghost" data-cancel-no="1">Manter</button>';else h+='<button class="ghost" data-cancel="'+esc(b.id)+'">Cancelar</button>';h+='</div></div>'});return h}
+async function refresh(){if(!sb||!user)return;var a=await sb.rpc("busy_slots",{from_day:today()});var b=await sb.from("bookings").select("*").gte("day",today()).order("day").order("start_idx");if(a.error||b.error)st.error="Não foi possível carregar a agenda. Recarregue a página.";else{taken={};(a.data||[]).forEach(function(x){for(var j=0;j<x.slots;j++)taken[sid(x.barber,x.day,x.start_idx+j)]=true});rows=b.data||[]}view()}
+async function afterAuth(){if(user){var r=await sb.rpc("is_staff");staff=r.data===true;if(!st.name)st.name=(user.user_metadata&&user.user_metadata.name)||"";await refresh()}else{staff=false;rows=[];taken={};view()}}
+function authErr(e){var m=(e.message||"").toLowerCase();if(m.indexOf("invalid login")>-1)return "E-mail ou senha incorretos.";if(m.indexOf("already")>-1)return "Este e-mail já tem conta. Use a aba Entrar.";if(m.indexOf("at least")>-1||m.indexOf("weak")>-1)return "A senha precisa ter pelo menos 6 caracteres.";if(m.indexOf("not confirmed")>-1)return "Confirme seu e-mail antes de entrar.";return "Não foi possível continuar. Confira os dados e tente de novo."}
+async function submitAuth(){var s=st.mode==="signup";st.error=st.msg="";if(s&&st.an.trim().length<2)st.error="Informe seu nome.";else if(st.email.indexOf("@")<1)st.error="Informe um e-mail válido.";else if(st.pass.length<6)st.error="A senha precisa ter pelo menos 6 caracteres.";else if(s&&!st.ac)st.error="Para criar a conta, aceite os Termos de uso e a Política de privacidade.";if(st.error){view();return}st.busy=true;view();var r=s?await sb.auth.signUp({email:st.email.trim(),password:st.pass,options:{data:{name:st.an.trim()}}}):await sb.auth.signInWithPassword({email:st.email.trim(),password:st.pass});st.busy=false;if(r.error)st.error=authErr(r.error);else if(s&&!r.data.session)st.msg="Enviamos um e-mail de confirmação. Abra o e-mail, confirme e depois entre.";else st.pass="";view()}
+async function confirmBook(){st.busy=true;st.error="";view();var r=await sb.from("bookings").insert({service:st.service,barber:st.barber,day:st.day,start_idx:st.idx,slots:need(svc(st.service)),name:st.name.trim(),phone:st.phone.trim()}).select().single();st.busy=false;if(r.error){st.error=r.error.code==="23P01"?"Esse horário acabou de ser ocupado, ou você já tem um atendimento nesse período. Escolha outro.":"Não foi possível salvar. Tente de novo.";st.idx=null}else st.done=r.data;await refresh()}
+async function cancelB(id){st.cancel=null;st.error="";var r=await sb.from("bookings").delete().eq("id",id);if(r.error)st.error="Não foi possível cancelar. Tente de novo.";await refresh()}
+var app=document.getElementById("app");
+app.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.disabled)return;var d=t.dataset;if(d.mode){st.mode=d.mode;st.error=st.msg=""}else if(d.submit){submitAuth();return}else if(d.logout){sb.auth.signOut();return}else if(d.back){location.hash="";return}else if(d.tab){st.tab=d.tab;st.cancel=null;st.error="";if(d.tab==="book")st.done=null}else if(d.svc){st.service=d.svc;st.idx=null}else if(d.bar){st.barber=d.bar;st.idx=null}else if(d.day){st.day=d.day;st.idx=null}else if(d.idx){st.idx=+d.idx;st.error=""}else if(d.confirm){var digits=st.phone.replace(/\D/g,"");if(!st.service||!st.barber||!st.day||st.idx===null)st.error="Escolha serviço, barbeiro, dia e horário.";else if(st.name.trim().length<2)st.error="Informe seu nome.";else if(digits.length<10)st.error="Informe um telefone com DDD, por exemplo 11 91234-5678.";else if(!free(st.barber,st.day,st.idx,need(svc(st.service))))st.error="Esse horário ficou indisponível. Escolha outro.";else{confirmBook();return}}else if(d["new"]){st.service=st.barber=st.day=st.idx=null;st.error="";st.done=null;st.tab="book"}else if(d.cancel){st.cancel=d.cancel}else if(d.cancelNo){st.cancel=null}else if(d.cancelYes){cancelB(d.cancelYes);return}else return;view()});
+app.addEventListener("input",function(e){if(e.target.id==="ac"){st.ac=e.target.checked;return}var m={an:"an",em:"email",pw:"pass",nm:"name",ph:"phone"}[e.target.id];if(m)st[m]=e.target.value});
+if(sb){sb.auth.onAuthStateChange(function(ev,session){user=session?session.user:null;setTimeout(afterAuth,0)});document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()})}
+window.addEventListener("hashchange",function(){view();window.scrollTo(0,0)});view();
+})();
+</script>
+</body>
+</html>
